@@ -1,26 +1,22 @@
-async function cargarUsuarios() {
-    try {
-        const respuesta = await obtenerUsuarios()
 
-        const datos = respuesta.data
+import api from './api.js'
 
-        if (Array.isArray(datos)) {
-            usuarios.value = datos
-        } else if (Array.isArray(datos.usuarios)) {
-            usuarios.value = datos.usuarios
-        } else if (Array.isArray(datos.data)) {
-            usuarios.value = datos.data
-        } else {
-            usuarios.value = []
-            console.error('Formato inesperado:', datos)
-        }
+export const obtenerUsuarios = async () => {
+    const respuesta = await api.get('/usuarios')
+    return respuesta.data
+}
 
-    } catch (error) {
-        console.error(
-            'Error al consultar usuarios:',
-            error.response?.data || error.message
-        )
+export const registrarUsuario = async (usuario) => {
+    const respuesta = await api.post('/usuarios', usuario)
+    return respuesta.data
+}
 
-        usuarios.value = []
-    }
+export const actualizarUsuario = async (id, usuario) => {
+    const respuesta = await api.put(`/usuarios/${id}`, usuario)
+    return respuesta.data
+}
+
+export const eliminarUsuario = async (id) => {
+    const respuesta = await api.delete(`/usuarios/${id}`)
+    return respuesta.data
 }
